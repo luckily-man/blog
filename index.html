@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>luckily-man · 个人博客</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e14;
+      --surface: #0d1117;
+      --border: #21262d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #39d353;
+      --accent-dim: #238636;
+      --amber: #d29922;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --font-sans: 'Noto Sans SC', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .noise {
+      position: fixed;
+      inset: 0;
+      opacity: 0.03;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 0;
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+    header {
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .terminal-bar {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .terminal-bar span { width: 10px; height: 10px; border-radius: 50%; }
+    .terminal-bar .red { background: #ff5f56; }
+    .terminal-bar .yellow { background: #ffbd2e; }
+    .terminal-bar .green { background: var(--accent); }
+    .ascii {
+      font-family: var(--font-mono);
+      font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      white-space: pre;
+      margin-bottom: 1.5rem;
+    }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      object-fit: cover;
+    }
+    .profile-info h1 {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+    .profile-info .handle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .profile-info .meta {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    section {
+      margin-bottom: 2.5rem;
+    }
+    section h2 {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    section h2::before {
+      content: '>';
+      color: var(--accent);
+    }
+    .repo-list {
+      list-style: none;
+    }
+    .repo-list li {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .repo-list li:hover {
+      border-color: var(--accent-dim);
+      background: rgba(35, 134, 54, 0.06);
+    }
+    .repo-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      color: var(--text);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+    }
+    .repo-list a:hover { color: var(--accent); }
+    .repo-list .desc {
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 400;
+      max-width: 60%;
+      text-align: right;
+    }
+    .repo-list .lang {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-left: 0.5rem;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .links a {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .links a:hover {
+      border-color: var(--accent);
+      background: rgba(57, 211, 83, 0.08);
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      .repo-list a { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+      .repo-list .desc { max-width: none; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="container">
+    <header>
+      <div class="terminal-bar">
+        <span class="red"></span><span class="yellow"></span><span class="green"></span>
+        <span> — luckily-man@blog ~</span>
+      </div>
+      <pre class="ascii"> __    _  _  _     _      __  __
+|  |  | || \| |   /_\    |  \/  |
+|  |__| || .  |  / _ \   | |\/| |
+|_____|_||_|\_| /_/ \_\  |_|  |_|
+   _   _  __  __
+  | \ | |/ _|/ _|
+  |  \| | |_| |_ 
+  |_|\___|_| \__|</pre>
+      <div class="profile">
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/71911213?v=4" alt="luckily-man" width="80" height="80">
+        <div class="profile-info">
+          <h1>luckily-man</h1>
+          <p class="handle">@luckily-man</p>
+          <p class="meta">GitHub · 2020 年加入 · 7 个公开仓库</p>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>repos</h2>
+      <ul class="repo-list">
+        <li><a href="https://github.com/luckily-man/todoList" target="_blank" rel="noopener">todoList <span class="lang">HTML</span><span class="desc">待办列表</span></a></li>
+        <li><a href="https://github.com/luckily-man/vue3_demo" target="_blank" rel="noopener">vue3_demo <span class="lang">Vue</span><span class="desc">课堂签到APP管理系统</span></a></li>
+        <li><a href="https://github.com/luckily-man/my-server" target="_blank" rel="noopener">my-server <span class="lang">JavaScript</span><span class="desc">课堂签到APP后台接口</span></a></li>
+        <li><a href="https://github.com/luckily-man/React_admin_01" target="_blank" rel="noopener">React_admin_01 <span class="lang">JavaScript</span><span class="desc">React 练手项目</span></a></li>
+        <li><a href="https://github.com/luckily-man/admin_lzk" target="_blank" rel="noopener">admin_lzk <span class="lang">JavaScript</span><span class="desc">test</span></a></li>
+        <li><a href="https://github.com/luckily-man/github-slideshow" target="_blank" rel="noopener">github-slideshow <span class="lang">Ruby</span><span class="desc">A robot powered training repository</span></a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>links</h2>
+      <div class="links">
+        <a href="https://github.com/luckily-man" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/luckily-man?tab=repositories" target="_blank" rel="noopener">Repositories</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Built with &lt;/&gt; · Contributions: todoList, generative-ai-for-beginners</p>
+    </footer>
+  </div>
+</body>
+</html>
